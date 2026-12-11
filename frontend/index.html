@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vernacular UPI & Voice Scam Detection System</title>
+  <link rel="icon" type="image/svg+xml" href="/static/logo.svg" />
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <div class="wrapper">
+    <header class="topbar">
+      <div style="display:flex; align-items:center; gap:14px;">
+        <img src="/static/logo.svg" alt="Project Logo" width="54" height="54" />
+        <div>
+          <h1>Vernacular UPI & Voice Scam Detector</h1>
+          <p>Lightweight NLP Security Engine for Hinglish / Marathi SMS & Live Voice Calls</p>
+        </div>
+      </div>
+      <div class="stats-bar">
+        <div class="stat-card">
+          <span class="stat-num" id="statTotal">0</span>
+          <span class="stat-label">Total Scanned</span>
+        </div>
+        <div class="stat-card danger">
+          <span class="stat-num" id="statScam">0</span>
+          <span class="stat-label">Scams Blocked</span>
+        </div>
+        <div class="stat-card safe">
+          <span class="stat-num" id="statSafe">0</span>
+          <span class="stat-label">Safe Messages</span>
+        </div>
+      </div>
+    </header>
+    <main class="grid-layout">
+      <!-- Left Card: Analyzer -->
+      <section class="card">
+        <h2 id="formHeading">1. Real-Time SMS & Voice Call Analyzer</h2>
+        <div class="input-row">
+          <label for="inputType">Source Channel:</label>
+          <select id="inputType">
+            <option value="SMS">SMS Message</option>
+            <option value="VOICE_CALL">Live Voice Call (Mic / Transcript)</option>
+            <option value="WHATSAPP">WhatsApp / Chat</option>
+          </select>
+          <button type="button" id="micBtn" class="mic-btn" onclick="startVoiceInput()">🎤 Speak Call Audio</button>
+        </div>
+        <p id="micStatus" class="mic-status"></p>
+
+        <textarea id="msgInput" placeholder="Yahan message type karein ya upar 'Speak Call Audio' par click karke mic par bolein..."></textarea>
+
+        <div class="quick-samples">
+          <span>Quick Test Cases:</span>
+          <button onclick="setSample('Aapke khate mein Rs 15000 credit hone wale hain receive karne ke liye apna UPI PIN daalein', 'SMS')">Scam: Cashback PIN</button>
+          <button onclick="setSample('Sir main bank manager bol raha hoon aapka KYC expire ho gaya hai OTP aur PIN batayein', 'VOICE_CALL')">Call: Fake KYC</button>
+          <button onclick="setSample('Paise ghenyasathi tumcha UPI PIN taka ani QR scan kara', 'SMS')">Marathi Scam</button>
+          <button onclick="setSample('Rs. 1,250.00 credited to your A/c XX8910 via UPI from Rahul Sharma', 'SMS')">Safe: Bank Credit</button>
+        </div>
+
+        <div class="btn-group">
+          <button id="submitBtn" class="primary-btn" onclick="runScan()">Scan & Analyze Risk</button>
+          <button id="cancelEditBtn" class="cancel-btn hidden" onclick="cancelEdit()">Cancel Edit</button>
+        </div>
+
+        <div id="resultPanel" class="result-panel hidden">
+          <div class="res-header">
+            <h3 id="resTitle"></h3>
+            <span id="resBadge" class="risk-pill"></span>
+          </div>
+          <p class="keywords" id="resKeywords"></p>
+          <p class="advice" id="resAdvice"></p>
+        </div>
+      </section>
+
+      <!-- Right Card: Audit Logs -->
+      <section class="card">
+        <div class="card-head">
+          <h2>2. Database Audit Logs (SQLite)</h2>
+          <div>
+            <button class="refresh-btn" onclick="loadHistory()">Refresh DB</button>
+            <button class="delete-view-btn" onclick="deleteFrontendView()">Delete View</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Channel</th>
+                <th>Message / Call Transcript</th>
+                <th>Status</th>
+                <th>Score</th>
+                <th>Date & Time</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="logsTableBody">
+              <tr><td colspan="7" style="text-align:center;">Loading database records...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
